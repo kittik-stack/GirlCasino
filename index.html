@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+
+    <script src="https://sql.js.org/dist/sql-wasm.js"></script>
+
+</head>
+
+<body>
+    <div>
+        <h1>Hello kitti </h1>
+        <p>Made by Lina and Katya</p>
+        <p>MADE FOR EASYROCKET</p>
+    </div>
+
+    <div class="box">
+        <button id="authBtn" class="img-button-reset">
+
+            <img class="images"
+                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdzeDz3CuYE2mg-j81ZFTEVRiJ57QUbKzSYSdOb9pQjg&s=10"
+                 alt="cat">
+        </button>
+
+
+        <button id="authBtn" class="img-button-reset">
+            <img class="images"
+                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThgbLY3ngt5insq3AuhFjueTCo9piVL2y2k5QMyHkN3w&s=10"
+                 alt="cat1">
+        </button>
+
+
+        <button id="authBtn" class="img-button-reset">
+            <img class="images"
+                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREIW9oYQD6KZo9b_pfuRDVXwJTzwJJMrFHH6eAZWtENA&s=10"
+                 alt="cat2">
+        </button>
+
+        <button id="authBtn" class="img-button-reset">
+
+            <img class="images"
+                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR__wEUhQrvh1-F9Ko4Ph9R3h0Vr3JauJ8DUvPpkqlEQ&s=10"
+                 alt="cat3">
+        </button>
+
+    </div>
+
+    <!--<input type="file" id="sqlUploader" accept=".sql" />
+
+    <div id="tableContainer" class="table-responsive">
+        <p class="placeholder-text">Загрузите файлы и выполните SQL-запрос для вывода данных...</p>
+    </div>-->
+
+    <script type="middle" src="index.js"></script>
+</body>
+
+
+
+<!--url запрос игры на сервер-->
+<!--// const authButton = document.getElementById('authBtn');
+// const iframe = document.getElementById('resultFrame');
+
+// authButton.addEventListener('click', async () => {
+//     //iframe.src = 'https://vortex-stage.turbogames.io/?locale=en&cid=easyrocket&token=4b87d5c3-af71-4ec0-b9f1-d304c083a542';
+//     try {
+//         authButton.style.opacity = '0.5';
+
+//         const response = await fetch('http://dgs.infra.work:777/game',
+//             {
+//                 method: 'POST',
+//                 headers:
+//                 {
+//                     'Content-Type': 'application/json',
+//                     'X-Real-IP': '192.168.15.162',
+//                     'X-Api-Key': '6284a927-97d1-4d60-bdcc-35195903f6d2'
+//                 }
+//             });
+
+//         const data = await response.json();
+
+//         if (data.url) {
+//             iframe.src = data.url;
+//         } else {
+//             alert('Сервер не вернул ссылку на игру');
+//         }
+
+//     } catch (error) {
+//         console.error('Ошибка при запросе к серверу:', error);
+//         alert('Не удалось связаться с C++ сервером. Убедитесь, что он запущен.');
+//     } finally {
+//         authButton.style.opacity = '1';
+//     }
+// });-->
