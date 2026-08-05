@@ -1,5 +1,5 @@
 body {
-    background: black;
+    background: rgb(181, 195, 219);
     color: white;
     width: 100vh;
     min-height: 100vh;
@@ -52,7 +52,7 @@ body {
 
     width: 100vw;
     height: 500px;
-    border: 2px dashed black;
+    border: 2px dashed rgb(121, 117, 200);
     border-radius: 8px;
 
 }
@@ -71,12 +71,6 @@ body {
 .img-button-reset:active {
     transform: scale(0.95);
 }
-
-
-
-
-
-
 
 .table-responsive {
     width: 100%;

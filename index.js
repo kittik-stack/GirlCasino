@@ -5,7 +5,6 @@ const path = require('path');
 const PORT = 3000;
 
 const server = http.createServer((req, res) => {
-    // Обработка запроса от кнопок
     if (req.method === 'POST' && req.url === '/get-game-url') {
         let body = '';
 
@@ -13,9 +12,43 @@ const server = http.createServer((req, res) => {
             body += chunk.toString();
         });
 
-        req.on('end', () => {
+        req.on('end', async () => {
             try {
-                let targetUrl = 'https://vortex-stage.turbogames.io';
+                const parsedBody = JSON.parse(body);
+                const catId = parsedBody.catId;
+
+                const GAME_IDS = {
+                    'cat_orange': '8815',
+                    'cat_funny': '8669', 
+                    'cat_owl': '8689',
+                    'cat_toothbrush': '8696'
+                };
+
+                const targetGameId = GAME_IDS[catId] || '58462';
+
+                const formData = new URLSearchParams();
+                formData.append('session-uuid', 'd400b467-8998-4580-8a87-7218b61fae3a');
+                formData.append('game-id', targetGameId);
+                formData.append('device', '0');
+
+                const apiResponse = await fetch('http://dgs.infra.work:777/game', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-Real-IP': '192.168.15.162',
+                        'X-Api-Key': '6284a927-97d1-4d60-bdcc-35195903f6d2'
+                    },
+                    body: formData.toString()
+                });
+
+                if (!apiResponse.ok) {
+                    throw new Error(`Ошибка внешнего API: ${apiResponse.status}`);
+                }
+
+                const apiData = await apiResponse.json();
+                
+                let targetUrl = apiData.url || apiData.gameUrl || 'https://turbogames.io';
 
                 res.writeHead(200, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({ 
@@ -24,15 +57,14 @@ const server = http.createServer((req, res) => {
                 }));
 
             } catch (err) {
-                console.error('Ошибка парсинга JSON на бэкенде:', err);
-                res.writeHead(400, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({ error: 'Некорректный JSON в теле запроса' }));
+                console.error('Ошибка на бэкенде:', err);
+                res.writeHead(500, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ error: 'Не удалось получить игру от внешнего API' }));
             }
         });
         return;
     }
 
-    // Раздача статических файлов (index.html, style.css)
     let filePath = '.' + req.url;
     if (filePath === './') filePath = './index.html';
     
