@@ -19,32 +19,22 @@
     </div>
 
     <div class="box">
-        <button id="authBtn" class="img-button-reset">
+        <button class="img-button-reset authBtn" data-cat-id="cat_orange">
 
-            <img class="images"
-                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdzeDz3CuYE2mg-j81ZFTEVRiJ57QUbKzSYSdOb9pQjg&s=10"
-                 alt="cat">
+            <img class="images" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdzeDz3CuYE2mg-j81ZFTEVRiJ57QUbKzSYSdOb9pQjg&s=10" alt="cat">
         </button>
 
-
-        <button id="authBtn" class="img-button-reset">
-            <img class="images"
-                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThgbLY3ngt5insq3AuhFjueTCo9piVL2y2k5QMyHkN3w&s=10"
-                 alt="cat1">
+        <button class="img-button-reset authBtn" data-cat-id="cat_funny">
+            <img class="images" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThgbLY3ngt5insq3AuhFjueTCo9piVL2y2k5QMyHkN3w&s=10" alt="cat1">
         </button>
 
-
-        <button id="authBtn" class="img-button-reset">
-            <img class="images"
-                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREIW9oYQD6KZo9b_pfuRDVXwJTzwJJMrFHH6eAZWtENA&s=10"
-                 alt="cat2">
+        <button class="img-button-reset authBtn" data-cat-id="cat_owl">
+            <img class="images" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREIW9oYQD6KZo9b_pfuRDVXwJTzwJJMrFHH6eAZWtENA&s=10" alt="cat2">
         </button>
 
-        <button id="authBtn" class="img-button-reset">
+        <button class="img-button-reset authBtn" data-cat-id="cat_toothbrush">
 
-            <img class="images"
-                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR__wEUhQrvh1-F9Ko4Ph9R3h0Vr3JauJ8DUvPpkqlEQ&s=10"
-                 alt="cat3">
+            <img class="images" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR__wEUhQrvh1-F9Ko4Ph9R3h0Vr3JauJ8DUvPpkqlEQ&s=10" alt="cat3">
         </button>
 
     </div>
@@ -55,43 +45,53 @@
         <p class="placeholder-text">Загрузите файлы и выполните SQL-запрос для вывода данных...</p>
     </div>-->
 
-    <script type="middle" src="index.js"></script>
+
+    <div class="frame">
+        <iframe id="resultFrame" src="about:blank"></iframe>
+    </div>
+
+
+
+
+    <script>
+        const authButtons = document.querySelectorAll('.authBtn');
+        const iframe = document.getElementById('resultFrame');
+
+        authButtons.forEach(button => {
+            button.addEventListener('click', async () => {
+                const clickedCat = button.getAttribute('data-cat-id');
+                try {
+                    authButtons.forEach(btn => btn.style.opacity = '0.5');
+
+                    const response = await fetch('/get-game-url', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            catId: clickedCat,
+                            clientTimestamp: Date.now(),
+                            project: "easyrocket"
+                        })
+                    });
+
+                    if (!response.ok) throw new Error('Ошибка сервера');
+
+                    const data = await response.json();
+                    
+                    if (data.url) {
+                        iframe.src = data.url;
+                    } else {
+                        alert('Бэкенд не вернул ссылку на игру');
+                    }
+                } catch (error) {
+                    console.error('Ошибка отправки запроса к Node.js:', error);
+                    alert('Не удалось получить ссылку от бэкенда.');
+                } finally {
+                    authButtons.forEach(btn => btn.style.opacity = '1');
+                }
+            });
+        });
+    </script>
 </body>
-
-
-
-<!--url запрос игры на сервер-->
-<!--// const authButton = document.getElementById('authBtn');
-// const iframe = document.getElementById('resultFrame');
-
-// authButton.addEventListener('click', async () => {
-//     //iframe.src = 'https://vortex-stage.turbogames.io/?locale=en&cid=easyrocket&token=4b87d5c3-af71-4ec0-b9f1-d304c083a542';
-//     try {
-//         authButton.style.opacity = '0.5';
-
-//         const response = await fetch('http://dgs.infra.work:777/game',
-//             {
-//                 method: 'POST',
-//                 headers:
-//                 {
-//                     'Content-Type': 'application/json',
-//                     'X-Real-IP': '192.168.15.162',
-//                     'X-Api-Key': '6284a927-97d1-4d60-bdcc-35195903f6d2'
-//                 }
-//             });
-
-//         const data = await response.json();
-
-//         if (data.url) {
-//             iframe.src = data.url;
-//         } else {
-//             alert('Сервер не вернул ссылку на игру');
-//         }
-
-//     } catch (error) {
-//         console.error('Ошибка при запросе к серверу:', error);
-//         alert('Не удалось связаться с C++ сервером. Убедитесь, что он запущен.');
-//     } finally {
-//         authButton.style.opacity = '1';
-//     }
-// });-->
+</html>
