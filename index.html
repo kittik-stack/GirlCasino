@@ -21,20 +21,28 @@
     <div class="box">
         <button class="img-button-reset authBtn" data-cat-id="cat_orange">
 
-            <img class="images" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdzeDz3CuYE2mg-j81ZFTEVRiJ57QUbKzSYSdOb9pQjg&s=10" alt="cat">
+            <img class="images"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdzeDz3CuYE2mg-j81ZFTEVRiJ57QUbKzSYSdOb9pQjg&s=10"
+                alt="cat">
         </button>
 
         <button class="img-button-reset authBtn" data-cat-id="cat_funny">
-            <img class="images" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThgbLY3ngt5insq3AuhFjueTCo9piVL2y2k5QMyHkN3w&s=10" alt="cat1">
+            <img class="images"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThgbLY3ngt5insq3AuhFjueTCo9piVL2y2k5QMyHkN3w&s=10"
+                alt="cat1">
         </button>
 
         <button class="img-button-reset authBtn" data-cat-id="cat_owl">
-            <img class="images" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREIW9oYQD6KZo9b_pfuRDVXwJTzwJJMrFHH6eAZWtENA&s=10" alt="cat2">
+            <img class="images"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREIW9oYQD6KZo9b_pfuRDVXwJTzwJJMrFHH6eAZWtENA&s=10"
+                alt="cat2">
         </button>
 
         <button class="img-button-reset authBtn" data-cat-id="cat_toothbrush">
 
-            <img class="images" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR__wEUhQrvh1-F9Ko4Ph9R3h0Vr3JauJ8DUvPpkqlEQ&s=10" alt="cat3">
+            <img class="images"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR__wEUhQrvh1-F9Ko4Ph9R3h0Vr3JauJ8DUvPpkqlEQ&s=10"
+                alt="cat3">
         </button>
 
     </div>
@@ -45,15 +53,42 @@
         <p class="placeholder-text">Загрузите файлы и выполните SQL-запрос для вывода данных...</p>
     </div>-->
 
+    <!-- <div class="gamesContent">
+        <div class="frame">
+            <iframe id="resultFrame" src="https://hamsta-stage.turbogames.io/?locale=en&cid=easyrocket&token=140cd7e5-6848-4313-ae29-8098a66da2bb"></iframe>
+        </div>
+        <div class="frame">
+            <iframe id="resultFrame" src="https://aero-stage.turbogames.io/?locale=en&cid=easyrocket&token=540511da-47d5-4a31-8574-0e632f5de7f7"></iframe>
+        </div>
+        <div class="frame">
+            <iframe id="resultFrame" src="https://ballandball-stage.turbogames.io/?locale=en&cid=easyrocket&token=fda9b1e7-099b-47a4-b66e-138b396f8e9f"></iframe>
+        </div>
+        <div class="frame">
+            <iframe id="resultFrame" src="https://bubbles-stage.turbogames.io/?locale=en&cid=easyrocket&token=82c83eb7-8e1f-4a3a-83b0-b8d53428bc5e"></iframe>
+        </div>
+    </div> -->
 
-    <div class="frame">
+    <!-- <div class="frame">
         <iframe id="resultFrame" src="about:blank"></iframe>
-    </div>
+    </div> -->
 
-
-
-
+    <div id="frames-container" class="gamesContent"></div>
+    <script src="index.js"></script>
     <script>
+        const container = document.getElementById('frames-container');
+
+         function renderFrames() {
+            container.innerHTML = '';
+
+            iframeSources.forEach((url, index) => {
+                const iframe = document.createElement('iframe');
+                iframe.src = url;
+                container.appendChild(iframe);
+            });
+        }
+        
+        renderFrames();
+
         const authButtons = document.querySelectorAll('.authBtn');
         const iframe = document.getElementById('resultFrame');
 
@@ -78,7 +113,7 @@
                     if (!response.ok) throw new Error('Ошибка сервера');
 
                     const data = await response.json();
-                    
+
                     if (data.url) {
                         iframe.src = data.url;
                     } else {
@@ -94,4 +129,5 @@
         });
     </script>
 </body>
+
 </html>

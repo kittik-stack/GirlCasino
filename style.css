@@ -50,13 +50,17 @@ body {
 
 .frame iframe {
 
-    width: 100vw;
+    width: 500px;
     height: 500px;
     border: 2px dashed rgb(121, 117, 200);
     border-radius: 8px;
 
 }
 
+.gamesContent{
+    display: flex;
+    flex-direction: row;
+}
 .img-button-reset {
     background: none;
     border: none;

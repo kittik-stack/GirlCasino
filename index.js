@@ -1,10 +1,37 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const mysql = require("mysql2");
 
 const PORT = 3000;
 
+let iframeSources = [];
+
+function addNewSource(url) {
+    if (url && !iframeSources.includes(url)) {
+        iframeSources.push(url);
+    }
+}
+
+const connection = mysql.createConnection({
+    host: "localhost",
+    user: "root",
+    database: "my_database",
+    password: "!Amur1311"
+});
+
+connection.connect(function (err) {
+    if (err) {
+        return console.error("Ошибка: " + err.message);
+    }
+    else {
+        console.log("Подключение к серверу MySQL успешно установлено");
+    }
+});
+
 const server = http.createServer((req, res) => {
+
+
     if (req.method === 'POST' && req.url === '/get-game-url') {
         let body = '';
 
@@ -14,17 +41,29 @@ const server = http.createServer((req, res) => {
 
         req.on('end', async () => {
             try {
-                const parsedBody = JSON.parse(body);
+                const parsedBody = JSON.parse(body)
                 const catId = parsedBody.catId;
 
+                connection.query("SELECT id FROM games WHERE provider_id = 232 AND aggregator = 9 AND `status` = 1",
+                    function (err, results, fields) {
+                        console.log(results);
+                    });
+
+                connection.end(function (err) {
+                    if (err) {
+                        return console.log("Ошибка: " + err.message);
+                    }
+                    console.log("Подключение закрыто");
+                }); 
+
                 const GAME_IDS = {
-                    'cat_orange': '8815',
-                    'cat_funny': '8669', 
+                    'cat_orange': "8729",
+                    'cat_funny': '8669',
                     'cat_owl': '8689',
                     'cat_toothbrush': '8696'
                 };
 
-                const targetGameId = GAME_IDS[catId] || '58462';
+                const targetGameId = GAME_IDS[catId] || '8815';
 
                 const formData = new URLSearchParams();
                 formData.append('session-uuid', 'd400b467-8998-4580-8a87-7218b61fae3a');
@@ -47,13 +86,15 @@ const server = http.createServer((req, res) => {
                 }
 
                 const apiData = await apiResponse.json();
+
+                console.log(apiData)
+                let targetUrl = apiData.gameUrl;
                 
-                let targetUrl = apiData.url || apiData.gameUrl || 'https://turbogames.io';
 
                 res.writeHead(200, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({ 
-                    success: true, 
-                    url: targetUrl 
+                res.end(JSON.stringify({
+                    success: true,
+                    url: targetUrl
                 }));
 
             } catch (err) {
@@ -67,16 +108,16 @@ const server = http.createServer((req, res) => {
 
     let filePath = '.' + req.url;
     if (filePath === './') filePath = './index.html';
-    
+
     const extname = String(path.extname(filePath)).toLowerCase();
     const mimeTypes = {
         '.html': 'text/html',
         '.css': 'text/css',
         '.js': 'text/javascript'
     };
-    
+
     const contentType = mimeTypes[extname] || 'application/octet-stream';
-    
+
     fs.readFile(filePath, (error, content) => {
         if (error) {
             res.writeHead(404);
@@ -86,8 +127,9 @@ const server = http.createServer((req, res) => {
             res.end(content, 'utf-8');
         }
     });
+
 });
 
 server.listen(PORT, () => {
-    console.log(`Адрес сайта: http://localhost:${PORT}`);
+    console.log(`Сервер запущен: http://localhost:${PORT}`);
 });
