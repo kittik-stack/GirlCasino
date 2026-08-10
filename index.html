@@ -22,36 +22,44 @@
         <button class="img-button-reset authBtn" data-cat-id="cat_orange">
 
             <img class="images"
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdzeDz3CuYE2mg-j81ZFTEVRiJ57QUbKzSYSdOb9pQjg&s=10"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEtptPSCTTy4KV8qjwypw1k48jMb8cLIsgMYOn4SyzrDD1sJmzcKseLFke&s=10"
                 alt="cat">
         </button>
 
         <button class="img-button-reset authBtn" data-cat-id="cat_funny">
             <img class="images"
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThgbLY3ngt5insq3AuhFjueTCo9piVL2y2k5QMyHkN3w&s=10"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYjESnCdybSru4PXL1bxHOD4pl8_npdRNXf3tUKKMObKlNLtKvLhlY0Ag&s=10"
                 alt="cat1">
         </button>
 
         <button class="img-button-reset authBtn" data-cat-id="cat_owl">
             <img class="images"
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREIW9oYQD6KZo9b_pfuRDVXwJTzwJJMrFHH6eAZWtENA&s=10"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIOxAHkP4naz5K4EroxTkRoo9H0Dtn07pSEPIyIt07KfiMvIpEYTAssD_i&s=10"
                 alt="cat2">
         </button>
 
         <button class="img-button-reset authBtn" data-cat-id="cat_toothbrush">
 
             <img class="images"
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR__wEUhQrvh1-F9Ko4Ph9R3h0Vr3JauJ8DUvPpkqlEQ&s=10"
+                src="https://resizer.mail.ru/p/34bd3ec8-0bfa-58d2-89b6-a85d9cf4276b/AQAKjdfs4nJB95supAZzVK3ubz96-Iy7RgFqVg_jmt5jffriY3nzvRVhUM-9fV3LiCbYXiDuqFMNNZqE3ypNeqhiwzY.png"
                 alt="cat3">
         </button>
 
     </div>
 
-    <!--<input type="file" id="sqlUploader" accept=".sql" />
 
-    <div id="tableContainer" class="table-responsive">
+    <div class="box_input">
+        <input type="number" placeholder="aggregator" id="aggregator" min="0" max="19">
+        <input class="input-games" type="number" placeholder="provider_id" id="provider_id" min="1" max="1001">
+
+    </div>
+
+
+
+
+    <!-- <div id="tableContainer" class="table-responsive">
         <p class="placeholder-text">Загрузите файлы и выполните SQL-запрос для вывода данных...</p>
-    </div>-->
+    </div> -->
 
     <!-- <div class="gamesContent">
         <div class="frame">
@@ -73,40 +81,54 @@
     </div> -->
 
     <div id="frames-container" class="gamesContent"></div>
-    <script src="index.js"></script>
+
     <script>
         const container = document.getElementById('frames-container');
+        const authButtons = document.querySelectorAll('.authBtn');
 
-         function renderFrames() {
+        const providerInput = document.getElementById('provider_id');
+        const aggregatorInput = document.getElementById('aggregator');
+
+        function renderFrames(urls) {
             container.innerHTML = '';
 
-            iframeSources.forEach((url, index) => {
+            urls.forEach((url) => {
                 const iframe = document.createElement('iframe');
                 iframe.src = url;
                 container.appendChild(iframe);
             });
         }
-        
-        renderFrames();
-
-        const authButtons = document.querySelectorAll('.authBtn');
-        const iframe = document.getElementById('resultFrame');
 
         authButtons.forEach(button => {
             button.addEventListener('click', async () => {
                 const clickedCat = button.getAttribute('data-cat-id');
+
+                if (clickedCat === 'cat_toothbrush') {
+                    const userAgreed = confirm('Очистить все поля и фреймы?');
+                    if (userAgreed) {
+                        providerInput.value = '';
+                        aggregatorInput.value = '';
+                        container.innerHTML = '';
+                        console.log('Пользователь согласился. Поля очищены.');
+                    }
+                    return;
+                }
+
+                const providerId = providerInput.value ? Number(providerInput.value) : 1001;
+                const aggregator = aggregatorInput.value ? Number(aggregatorInput.value) : 19;
+
                 try {
                     authButtons.forEach(btn => btn.style.opacity = '0.5');
 
                     const response = await fetch('/get-game-url', {
                         method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
+                        headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             catId: clickedCat,
                             clientTimestamp: Date.now(),
-                            project: "easyrocket"
+                            project: "easyrocket",
+                            providerId: providerId,
+                            aggregator: aggregator
                         })
                     });
 
@@ -114,20 +136,28 @@
 
                     const data = await response.json();
 
-                    if (data.url) {
-                        iframe.src = data.url;
+                    if (clickedCat === 'cat_owl') {
+                        const userAgreed = confirm(`Буде загружено ${data.urls.length} игр. Хотите запустить?`);
+                        if (!userAgreed) {
+                            return;
+                        }
+                    }
+
+                    if (data.urls && data.urls.length > 0) {
+                        renderFrames(data.urls);
                     } else {
-                        alert('Бэкенд не вернул ссылку на игру');
+                        alert('Бэкенд не вернул ссылки на игры (массив пуст)');
                     }
                 } catch (error) {
                     console.error('Ошибка отправки запроса к Node.js:', error);
-                    alert('Не удалось получить ссылку от бэкенда.');
+                    alert('Не удалось получить ссылки от бэкенда.');
                 } finally {
                     authButtons.forEach(btn => btn.style.opacity = '1');
                 }
             });
         });
     </script>
+
 </body>
 
 </html>
