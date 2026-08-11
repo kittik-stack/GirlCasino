@@ -5,14 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Document</title>
-
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>kasik c kitti</title>
     <script src="https://sql.js.org/dist/sql-wasm.js"></script>
-
-</head>
-
+</head >
 <body>
-    <div>
+    <div class="mane">
         <h1>Hello kitti </h1>
         <p>Made by Lina and Katya</p>
         <p>MADE FOR EASYROCKET</p>
@@ -20,73 +18,46 @@
 
     <div class="box">
         <button class="img-button-reset authBtn" data-cat-id="cat_orange">
-
             <img class="images"
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEtptPSCTTy4KV8qjwypw1k48jMb8cLIsgMYOn4SyzrDD1sJmzcKseLFke&s=10"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMCiJgLTJN3xCZDL0wNiyoc98f1L-ol4sD8N8x3zSXVQ&s=10"
                 alt="cat">
         </button>
 
-        <button class="img-button-reset authBtn" data-cat-id="cat_funny">
+        <!-- <button class="img-button-reset authBtn" data-cat-id="cat_funny">
             <img class="images"
                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYjESnCdybSru4PXL1bxHOD4pl8_npdRNXf3tUKKMObKlNLtKvLhlY0Ag&s=10"
                 alt="cat1">
-        </button>
+        </button> -->
 
         <button class="img-button-reset authBtn" data-cat-id="cat_owl">
             <img class="images"
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIOxAHkP4naz5K4EroxTkRoo9H0Dtn07pSEPIyIt07KfiMvIpEYTAssD_i&s=10"
+                src="https://dk2dv4ezy246u.cloudfront.net/widgets/sSRdEvnOE9l_large.jpg"
                 alt="cat2">
         </button>
 
         <button class="img-button-reset authBtn" data-cat-id="cat_toothbrush">
-
             <img class="images"
-                src="https://resizer.mail.ru/p/34bd3ec8-0bfa-58d2-89b6-a85d9cf4276b/AQAKjdfs4nJB95supAZzVK3ubz96-Iy7RgFqVg_jmt5jffriY3nzvRVhUM-9fV3LiCbYXiDuqFMNNZqE3ypNeqhiwzY.png"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9MLVgiS8xt4YgjZlOtQwT3CeNP2KID4xXAZ8j4VPtGA&s=10"
                 alt="cat3">
         </button>
 
     </div>
 
-
     <div class="box_input">
         <input type="number" placeholder="aggregator" id="aggregator" min="0" max="19">
-        <input class="input-games" type="number" placeholder="provider_id" id="provider_id" min="1" max="1001">
+        <!-- <input class="input-games" type="number" placeholder="provider_id" id="provider_id" min="1" max="1001"> -->
 
+        <select id="my-select">
+            <option value="">provider_id</option>
+        </select>
     </div>
-
-
-
-
-    <!-- <div id="tableContainer" class="table-responsive">
-        <p class="placeholder-text">Загрузите файлы и выполните SQL-запрос для вывода данных...</p>
-    </div> -->
-
-    <!-- <div class="gamesContent">
-        <div class="frame">
-            <iframe id="resultFrame" src="https://hamsta-stage.turbogames.io/?locale=en&cid=easyrocket&token=140cd7e5-6848-4313-ae29-8098a66da2bb"></iframe>
-        </div>
-        <div class="frame">
-            <iframe id="resultFrame" src="https://aero-stage.turbogames.io/?locale=en&cid=easyrocket&token=540511da-47d5-4a31-8574-0e632f5de7f7"></iframe>
-        </div>
-        <div class="frame">
-            <iframe id="resultFrame" src="https://ballandball-stage.turbogames.io/?locale=en&cid=easyrocket&token=fda9b1e7-099b-47a4-b66e-138b396f8e9f"></iframe>
-        </div>
-        <div class="frame">
-            <iframe id="resultFrame" src="https://bubbles-stage.turbogames.io/?locale=en&cid=easyrocket&token=82c83eb7-8e1f-4a3a-83b0-b8d53428bc5e"></iframe>
-        </div>
-    </div> -->
-
-    <!-- <div class="frame">
-        <iframe id="resultFrame" src="about:blank"></iframe>
-    </div> -->
 
     <div id="frames-container" class="gamesContent"></div>
 
     <script>
         const container = document.getElementById('frames-container');
         const authButtons = document.querySelectorAll('.authBtn');
-
-        const providerInput = document.getElementById('provider_id');
+        const selectElement = document.getElementById('my-select');
         const aggregatorInput = document.getElementById('aggregator');
 
         function renderFrames(urls) {
@@ -106,51 +77,94 @@
                 if (clickedCat === 'cat_toothbrush') {
                     const userAgreed = confirm('Очистить все поля и фреймы?');
                     if (userAgreed) {
-                        providerInput.value = '';
+                        // providerInput.value = '';
                         aggregatorInput.value = '';
                         container.innerHTML = '';
-                        console.log('Пользователь согласился. Поля очищены.');
+                        selectElement.innerHTML = '<option value="">provider_id</option>';
+                        console.log('Поля очищены.');
                     }
                     return;
                 }
 
-                const providerId = providerInput.value ? Number(providerInput.value) : 1001;
+                const providerId = selectElement.value ? Number(selectElement.value) : 1001;
                 const aggregator = aggregatorInput.value ? Number(aggregatorInput.value) : 19;
+
+                const request = {
+                    catId: clickedCat,
+                    clientTimestamp: Date.now(),
+                    project: "easyrocket",
+                    providerId: providerId,
+                    aggregator: aggregator
+                };
 
                 try {
                     authButtons.forEach(btn => btn.style.opacity = '0.5');
 
-                    const response = await fetch('/get-game-url', {
+                    if (clickedCat === 'cat_orange') {
+                        if (!aggregatorInput.value) {
+                            alert('Укажите номер агрегатора.');
+                            return;
+                        }
+
+                        const responseID = await fetch('/get-game-name', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(request)
+                        });
+
+                        if (!responseID.ok) throw new Error('Ошибка сервера при получении имен');
+                        const data = await responseID.json();
+
+                        if (data.success && data.providers) {
+                            selectElement.innerHTML = '<option value="">provider_id</option>';
+
+                            data.providers.forEach((item) => {
+                                const option = document.createElement('option');
+                                option.value = item.id;
+                                option.textContent = item.name;
+                                selectElement.appendChild(option);
+                            });
+                            console.log('Список провайдеров успешно обновлен!');
+                        }
+
+                        return; 
+                    }
+
+                    const response = await fetch('/get-game-count', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            catId: clickedCat,
-                            clientTimestamp: Date.now(),
-                            project: "easyrocket",
-                            providerId: providerId,
-                            aggregator: aggregator
-                        })
+                        body: JSON.stringify(request)
                     });
 
                     if (!response.ok) throw new Error('Ошибка сервера');
 
-                    const data = await response.json();
+                    const countData = await response.json();
 
                     if (clickedCat === 'cat_owl') {
-                        const userAgreed = confirm(`Буде загружено ${data.urls.length} игр. Хотите запустить?`);
+                        const userAgreed = confirm(`Буде загружено ${countData.count} игр. Хотите запустить?`);
                         if (!userAgreed) {
+                            console.log('Пользователь отменил загрузку.');
                             return;
                         }
                     }
 
-                    if (data.urls && data.urls.length > 0) {
-                        renderFrames(data.urls);
+                    const urlsResponse = await fetch('/get-game-urls', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(request)
+                    });
+
+                    if (!urlsResponse.ok) throw new Error('Ошибка сервера при получении ссылок');
+                    const urlsData = await urlsResponse.json();
+
+                    if (urlsData.urls && urlsData.urls.length > 0) {
+                        renderFrames(urlsData.urls);
                     } else {
                         alert('Бэкенд не вернул ссылки на игры (массив пуст)');
                     }
-                } catch (error) {
+                 } catch (error) {
                     console.error('Ошибка отправки запроса к Node.js:', error);
-                    alert('Не удалось получить ссылки от бэкенда.');
+                    alert('Не удалось получить данные от бэкенда.');
                 } finally {
                     authButtons.forEach(btn => btn.style.opacity = '1');
                 }
@@ -159,5 +173,4 @@
     </script>
 
 </body>
-
 </html>

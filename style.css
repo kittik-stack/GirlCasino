@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 body {
-    background: rgb(71, 82, 102);
+    background: rgb(242, 215, 238);
     color: white;
     width: 100vw;
     min-height: 100vh;
@@ -13,18 +13,23 @@ body {
     flex-direction: column;
 }
 .box {
-    display: flex;
-    gap: 80px;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
     padding: 30px;
-    padding-left: 100px;
+
+   
 
 }
-
+.mane{
+    text-align: center;
+}
  .images {
      width: 300px;
      height: 300px;
      border-radius: 50%;
-     border: 7px solid rgb(0, 0, 0);
+     border: 7px solid white;
      overflow: hidden;
      transition: transform 0.3s ease;
      cursor: pointer;
@@ -42,29 +47,29 @@ body {
  }
 
  h1 {
-     font-size: 30px;
+     font-size: 50px;
      font-family: 'Global Monospace';
  }
 
  p {
-     font-size: 26px;
+     font-size: 40px;
      font-family: 'Segoe MDL2 Assets';
  }
 
 
 
-.frame iframe {
-
+iframe{
     width: 900px;
-    height: 900px;
-    border: 2px dashed rgb(121, 117, 200);
-    border-radius: 8px;
-
+    height: 500px;
+    border: 10px solid white;
+    margin-left: 20px;
+    border-radius: 3%;
 }
 
 .gamesContent{
     width: 2000px;
     display: inline-block;
+    
 
 }
 .img-button-reset {
@@ -131,13 +136,82 @@ body {
 }
 
 input{
-    width: 100px;
-    height: 50px;
+    width: 200px;
+    height: 80px;
+    text-align: center;
+    color: pink;
+}
+input::placeholder{
+    color: pink;
+}
+select{
+    width: 200px;
+    height: 80px;
+    text-align: center;
     border-radius: 3%;
-
+    color: pink;
 }
 .box_input{
-    width: 100vh;
-    display: inline-block;
+
+    display: flex;
+    justify-content: center;
     text-align: center;
+    align-items: center;
+    gap: 50px;
+}
+
+@media (max-width: 768px) {
+
+    .mane {
+        padding: 0 10px;
+    }
+    .mane h1 {
+        font-size: 24px; 
+        margin-bottom: 5px;
+    }
+    .mane p {
+        font-size: 14px;
+    }
+
+    .box {
+        gap: 10px; 
+        padding: 0 15px;
+        flex-wrap: wrap;
+    }
+    
+    .authBtn {
+        flex: 1 1 calc(50% - 10px); 
+        max-width: 120px;    
+    }
+    
+    .images {
+        width: 100%;     
+        height: auto;
+    }
+
+    .box_input {
+        flex-direction: column;
+        align-items: stretch;  
+        padding: 0 30px;       
+        gap: 12px;
+    }
+    
+    .box_input input,
+    .box_input select {
+        width: 100%;            
+        font-size: 16px;        
+        padding: 12px;          
+    }
+
+    .gamesContent {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .gamesContent iframe {
+        width: 768px;      
+        height: 400px;    
+        border-radius: 8px;
+    }
 }

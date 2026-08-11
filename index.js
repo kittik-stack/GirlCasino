@@ -1,17 +1,21 @@
+require('dotenv').config();
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const mysql = require("mysql2/promise");
-// require('dotenv').config();
 
-const PORT = 3000;
-// const password = process.env.DB_PASSWORD;
+const PORT = process.env.PORT;
+const db_password = process.env.DB_PASSWORD;
+const database = process.env.DATABASE;
+const session_uuid = process.env.SESSION_UUID;
+const X_Api_Key = process.env.X_API_KEY;
+const host = process.env.HOST;
 
 const pool = mysql.createPool({
-    host: "localhost",
+    host: host,
     user: "root",
-    database: "my_database",
-    password: "!Amur1311",
+    database: database,
+    password: db_password,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
@@ -26,18 +30,42 @@ pool.getConnection()
 
 const server = http.createServer((req, res) => {
 
-    if (req.method === 'POST' && req.url === '/get-game-url') {
-        let body = '';
+if (req.method === 'POST' && req.url === '/get-game-name') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', async () => {
+        try {
+            const parsedBody = JSON.parse(body);
+            const aggregator = parsedBody.aggregator !== undefined ? parsedBody.aggregator : 19;
 
+            const [idsResult] = await pool.query(
+                "SELECT games_providers.id, games_providers.name FROM games JOIN games_providers ON games.provider_id = games_providers.id WHERE games.aggregator = ? AND games.`status` = 1 GROUP BY games.provider_id",
+                [aggregator]
+            );
+
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({
+                success: true,
+                providers: idsResult
+            }));
+        } catch (err) {
+            console.error('Ошибка на бэкенде (get-game-name):', err);
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: 'Не удалось получить провайдеров' }));
+        }
+    });
+    return;
+}
+
+
+    if (req.method === 'POST' && req.url === '/get-game-count') {
+        let body = '';
         req.on('data', chunk => {
             body += chunk.toString();
         });
-
         req.on('end', async () => {
             try {
                 const parsedBody = JSON.parse(body);
-                const catId = parsedBody.catId;
-
                 const providerId = parsedBody.providerId || 1001;
                 const aggregator = parsedBody.aggregator !== undefined ? parsedBody.aggregator : 19;
 
@@ -46,6 +74,31 @@ const server = http.createServer((req, res) => {
                     [providerId, aggregator]
                 );
                 const count = countResult[0]['COUNT(*)'];
+
+                res.writeHead(200, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({
+                    success: true,
+                    count: count
+                }));
+            } catch (err) {
+                console.error('Ошибка на бэкенде (count):', err);
+                res.writeHead(500, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ error: 'Не удалось получить количество' }));
+            }
+        });
+        return;
+    }
+
+    if (req.method === 'POST' && req.url === '/get-game-urls') {
+        let body = '';
+        req.on('data', chunk => {
+            body += chunk.toString();
+        });
+        req.on('end', async () => {
+            try {
+                const parsedBody = JSON.parse(body);
+                const providerId = parsedBody.providerId || 1001;
+                const aggregator = parsedBody.aggregator !== undefined ? parsedBody.aggregator : 19;
 
                 const [results] = await pool.query(
                     "SELECT id FROM games WHERE provider_id = ? AND aggregator = ? AND `status` = 1",
@@ -57,7 +110,7 @@ const server = http.createServer((req, res) => {
 
                 for (const gameId of gameIds) {
                     const formData = new URLSearchParams();
-                    formData.append('session-uuid', 'd400b467-8998-4580-8a87-7218b61fae3a');
+                    formData.append('session-uuid', session_uuid);
                     formData.append('game-id', gameId);
                     formData.append('device', '0');
 
@@ -67,7 +120,7 @@ const server = http.createServer((req, res) => {
                             'Accept': 'application/json',
                             'Content-Type': 'application/x-www-form-urlencoded',
                             'X-Real-IP': '192.168.15.162',
-                            'X-Api-Key': '6284a927-97d1-4d60-bdcc-35195903f6d2'
+                            'X-Api-Key': X_Api_Key
                         },
                         body: formData.toString()
                     });
@@ -82,23 +135,21 @@ const server = http.createServer((req, res) => {
 
                 res.writeHead(200, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({
-                     success: true,
-                      urls: urls,
-                      count:count
-
-                     }));
-
+                    success: true,
+                    urls: urls
+                }));
             } catch (err) {
-                console.error('Ошибка на бэкенде:', err);
+                console.error('Ошибка на бэкенде (urls):', err);
                 res.writeHead(500, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({ error: 'Не удалось получить данные' }));
+                res.end(JSON.stringify({ error: 'Не удалось получить ссылки' }));
             }
         });
         return;
     }
 
     let filePath = '.' + req.url;
-    if (filePath === './') filePath = './index.html';
+
+    if (filePath === './iframe') filePath = './index.html';
 
     const extname = String(path.extname(filePath)).toLowerCase();
     const mimeTypes = {
