@@ -18,6 +18,31 @@ npm install dotenv
 Для установки [Node.js](https://nodejs.org/en/download)
 ___
 
+### Запуск
+```bash
+node ./source/index.js # доступно на http://localhost:PORT/iframe
+```
+___
+
+### Переменные окружения (.env)
+```shell
+# server config
+PORT=3000
+HOST=localhost
+
+# database config
+DB_PASSWORD=denis
+DB_NAME=jacktop-dev
+DB_USER=denis
+DB_HOST=localhost
+DB_PORT=3306
+
+# api config
+SESSION_UUID=d400b467-8998-4580-8a87-7218b61fae3a
+X_API_KEY=6284a927-97d1-4d60-bdcc-35195903f6d2
+X_REAL_IP=192.168.15.162
+```
+
 ### Как работает система
 
 1.  Читает доступы к MySQL и ключи API из `.env`, поднимает пул соединений. Любой неизвестный роут или `/iframe` перенаправляет на `index.html`.
@@ -28,29 +53,6 @@ ___
    * В цикле шлет POST-запросы на внешний шлюз (`dgs.infra.work:777/game`) с `session-uuid` и `X-Api-Key`.
    * Получает ссылки и рендерит под каждую игру `<iframe>`.
 4. Очистка: После подтверждения обнуляет инпуты, выпадающий список и полностью удаляет фреймы со страницы.
-
-### Переменные окружения (.env)
-```shell
-# server config
-PORT=
-HOST=
-
-# database config
-DB_PASSWORD=
-DATABASE=
-DB_USER=
-
-# api config
-SESSION_UUID=
-X_API_KEY=
-X_REAL_IP=
-```
-
-### Запуск
-```bash
-node index.js # доступно на http://localhost:PORT/iframe
-```
-___
 
 ### To do list
 - [ ] Работа

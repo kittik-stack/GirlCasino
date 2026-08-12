@@ -5,19 +5,23 @@ const path = require('path');
 const mysql = require("mysql2/promise");
 
 const PORT = process.env.PORT;
-const db_password = process.env.DB_PASSWORD;
-const database = process.env.DATABASE;
+const HOST = process.env.HOST;
 const session_uuid = process.env.SESSION_UUID;
 const X_Api_Key = process.env.X_API_KEY;
-const host = process.env.HOST;
-const user = process.env.DB_USER;
 const X_Real_IP = process.env.X_REAL_IP || '127.0.0.1';
+
+const db_name = process.env.DB_NAME;
+const db_host = process.env.DB_HOST;
+const db_port = process.env.DB_PORT;
+const db_user = process.env.DB_USER;
+const db_password = process.env.DB_PASSWORD;
 
 
 const pool = mysql.createPool({
-    host: host,
-    user: user,
-    database: database,
+    host: db_host,
+    user: db_user,
+    port: db_port,
+    database: db_name,
     password: db_password,
     waitForConnections: true,
     connectionLimit: 10,
@@ -32,6 +36,7 @@ pool.getConnection()
     .catch(err => console.error("Ошибка подключения к БД: " + err.message));
 
 const server = http.createServer((req, res) => {
+    console.log(req.url);
 
 if (req.method === 'POST' && req.url === '/get-game-name') {
     let body = '';
@@ -117,6 +122,8 @@ if (req.method === 'POST' && req.url === '/get-game-name') {
                     formData.append('game-id', gameId);
                     formData.append('device', '0');
 
+                    console.log(formData.toString());
+
                     const apiResponse = await fetch('http://dgs.infra.work:777/game', {
                         method: 'POST',
                         headers: {
@@ -134,6 +141,7 @@ if (req.method === 'POST' && req.url === '/get-game-name') {
 
                     const apiData = await apiResponse.json();
                     urls.push(apiData.gameUrl);
+                    console.log(apiData.gameUrl);
                 }
 
                 res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -150,9 +158,9 @@ if (req.method === 'POST' && req.url === '/get-game-name') {
         return;
     }
 
-    let filePath = '.' + req.url;
+    let filePath = './source/' + req.url;
 
-    if (filePath === './iframe') filePath = './index.html';
+    if (req.url === '/iframe') filePath = './source/index.html';
 
     const extname = String(path.extname(filePath)).toLowerCase();
     const mimeTypes = {
@@ -175,6 +183,7 @@ if (req.method === 'POST' && req.url === '/get-game-name') {
 
 });
 
-server.listen(PORT, () => {
-    console.log(`Сервер запущен: http://localhost:${PORT}`);
+server.listen(PORT, HOST, () => {
+    console.log(`Сервер запущен: http://${HOST}:${PORT}`);
+    console.log(`try server on http://${HOST}:${PORT}/iframe`);
 });
