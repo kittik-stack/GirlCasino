@@ -14,6 +14,8 @@ npm install mysql2
 
 npm install dotenv
 ```
+
+Для установки [Node.js](https://nodejs.org/en/download)
 ___
 
 ### Как работает система
