@@ -1,3 +1,10 @@
 x64/
-.vs/
 *.user
+.vs/
+.idea/
+*.filters
+ProjectHelloWorld/
+*.env
+.env.*
+node_modules/
+package-lock.json
