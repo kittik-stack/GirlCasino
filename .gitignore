@@ -4,3 +4,5 @@ x64/
 *.filters
 ProjectHelloWorld/
 *.env
+node_modules/
+package-lock.json
