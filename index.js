@@ -10,10 +10,13 @@ const database = process.env.DATABASE;
 const session_uuid = process.env.SESSION_UUID;
 const X_Api_Key = process.env.X_API_KEY;
 const host = process.env.HOST;
+const user = process.env.DB_USER;
+const X_Real_IP = process.env.X_REAL_IP || '127.0.0.1';
+
 
 const pool = mysql.createPool({
     host: host,
-    user: "root",
+    user: user,
     database: database,
     password: db_password,
     waitForConnections: true,
@@ -119,7 +122,7 @@ if (req.method === 'POST' && req.url === '/get-game-name') {
                         headers: {
                             'Accept': 'application/json',
                             'Content-Type': 'application/x-www-form-urlencoded',
-                            'X-Real-IP': '192.168.15.162',
+                            'X-Real-IP': X_Real_IP,
                             'X-Api-Key': X_Api_Key
                         },
                         body: formData.toString()
