@@ -6,9 +6,11 @@
 
 body {
     background: rgb(242, 215, 238);
-    color: white;
     width: 100vw;
     min-height: 100vh;
+    display: flex;
+    gap: 80px;
+    flex-direction: column;
 }
 
 header {
@@ -200,4 +202,41 @@ select {
     text-align: center;
     align-items: center;
     gap: 50px;
+}
+
+.buttons-cat {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+#transaction-table-container {
+    display: none;
+    color: rgb(145, 88, 97);
+}
+
+
+.table-my {
+    border: 1px solid black;
+    border-collapse: collapse;
+    width: 100%;
+    text-align: center;
+
+
+    font-size: 30px;
+}
+
+
+.table-my td,
+.table-my th {
+    padding: 8px;
+    border: 1px solid black;
+}
+
+.tr-head {
+    background: rgb(227, 186, 221);
+
+    height: 40px;
 }
