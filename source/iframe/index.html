@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/iframe/styleifr.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>kasik c kitti</title>
+
+</head>
+
+<body>
+    <header>
+        <a href="/main">
+            <button class="img-buttonn btn" data-cat-id="cat">
+                <img class="imagess"
+                    src="/iframe/bow.png"
+                    alt="cat">
+                <span class="hover-textt">Open first page</span>
+            </button>
+        </a>
+
+        <h1 class="neon">Hello Kitty</h1>
+        <div class="mane">
+            <p>Made by Lina and Katya</p>
+            <p>Made for EASYROCKET</p>
+        </div>
+    </header>
+
+
+    <div class="box">
+        <button class="img-button-reset authBtn" data-cat-id="cat_orange">
+            <img class="images"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMCiJgLTJN3xCZDL0wNiyoc98f1L-ol4sD8N8x3zSXVQ&s=10"
+                alt="cat">
+            <span class="hover-text">Show providers</span>
+        </button>
+
+        <!-- <button class="img-button-reset authBtn" data-cat-id="cat_funny">
+            <img class="images"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYjESnCdybSru4PXL1bxHOD4pl8_npdRNXf3tUKKMObKlNLtKvLhlY0Ag&s=10"
+                alt="cat1">
+        </button> -->
+
+        <button class="img-button-reset authBtn" data-cat-id="cat_owl">
+            <img class="images" src="https://dk2dv4ezy246u.cloudfront.net/widgets/sSRdEvnOE9l_large.jpg" alt="cat2">
+            <span class="hover-text">Run games</span>
+        </button>
+
+        <button class="img-button-reset authBtn" data-cat-id="cat_toothbrush">
+            <img class="images"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9MLVgiS8xt4YgjZlOtQwT3CeNP2KID4xXAZ8j4VPtGA&s=10"
+                alt="cat3">
+            <span class="hover-text">Clean</span>
+        </button>
+
+    </div>
+
+    <div class="box_input">
+        <input type="number" placeholder="aggregator" id="aggregator" min="0" max="19">
+        <!-- <input class="input-games" type="number" placeholder="provider_id" id="provider_id" min="1" max="1001"> -->
+
+        <select id="my-select">
+            <option value="">provider_id</option>
+        </select>
+    </div>
+
+    <div id="frames-container" class="gamesContent"></div>
+
+    <script src="/iframe/iframe.js"></script>
+</body>
+</html>
